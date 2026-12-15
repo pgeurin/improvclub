@@ -6,6 +6,23 @@
 <title>Improv Club</title>
 <meta name="claude:search" content="A one-page recruiting website for an invite-only improv practice club, set in a grungy underground concrete stairwell with a rusty steel door, wheat-pasted halftone flyers and caution-tape steps. Caution-yellow buttons let people apply solo or as a group, and a wheat-pasted sign-up sheet shows open weekly time slots a new group can pick. Visitors can knock on the door so a peephole slides open on a pair of blinking, watching eyes. Lower sections cover what the club is, classes versus indie teams, meeting times, dues and how to get in.">
 <link rel="icon" type="image/png" href="img/favicon-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#111111">
+<!-- Link preview card. Update URLs to improvclubseattle.com when the domain is live. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Improv Club">
+<meta property="og:title" content="Improv Club">
+<meta property="og:description" content="An invite-only improv ensemble in Queen Anne, Seattle. Vetted players. Apply solo or as a group.">
+<meta property="og:url" content="https://pgeurin.github.io/improvclub/">
+<meta property="og:image" content="https://pgeurin.github.io/improvclub/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A yellow spray-painted comedy mask beside the words Improv Club.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Improv Club">
+<meta name="twitter:description" content="An invite-only improv ensemble in Queen Anne, Seattle. Vetted players. Apply solo or as a group.">
+<meta name="twitter:image" content="https://pgeurin.github.io/improvclub/img/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:ital,wght@0,400;0,600;0,800;1,400&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
@@ -282,6 +299,17 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 }
 @media(max-width:440px){.grp{flex-direction:column}.grp .pic{width:auto;aspect-ratio:16/9;border-right:0;border-bottom:3px solid #141210;margin:4px 4px 0}.btn.lg{padding-inline:30px}.facts b{font-size:23px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* mask stamps (spray-painted look) */
+.stamp{display:block;height:auto;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35));-webkit-mask:var(--grit) 0 0/260px;mask:var(--grit) 0 0/260px}
+footer .fwrap{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,36px);text-align:left}
+footer .fwrap .brand{justify-content:flex-start;font-size:clamp(28px,3vw,38px)}
+footer .fwrap p{margin:0 0 4px}
+footer .fstamp{flex:none;width:clamp(110px,11vw,150px);transform:rotate(-8deg)}
+.signup{overflow:visible}
+.sigwrap{position:relative;max-width:640px;margin-inline:auto}
+.sigwrap .sstamp{position:absolute;z-index:2;bottom:-58px;right:-74px;width:112px;transform:rotate(14deg);-webkit-mask:none;mask:none}
+@media(max-width:700px){.sigwrap{margin-bottom:56px}.sigwrap .sstamp{width:72px;bottom:-78px;right:6px}}
 </style>
 </head>
 <body>
@@ -418,6 +446,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <button type="button" id="path-solo" aria-pressed="true">Solo</button>
 <button type="button" id="path-group" aria-pressed="false">Group</button>
 </div>
+<div class="sigwrap"><img class="stamp sstamp" src="img/mask-stamp.png" alt="" width="320" height="442" loading="lazy">
 <form class="signup paper" id="signup" novalidate>
 <label for="s-email">Your email</label>
 <input id="s-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com">
@@ -426,9 +455,10 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 <button class="btn lg" type="submit">Send me the application</button>
 <p class="fine">We'll email you the application right away. No spam.</p>
 </form>
+</div>
 </div></section>
 
-<footer><a class="brand" href="#top"><img src="img/mask.png" alt="" width="30" height="42">Improv Club</a><p>Rooms better filled with laughter.</p><small>&copy; King of Fun LLC</small></footer>
+<footer><div class="fwrap"><img class="stamp fstamp" src="img/mask-stamp.png" alt="" width="320" height="442" loading="lazy"><div><a class="brand" href="#top">Improv Club</a><p>Rooms better filled with laughter.</p><small>&copy; King of Fun LLC</small></div></div></footer>
 
 <div class="mbar off" id="mbar"><span>Invite-only. Vetted players.</span><a href="#apply-form">Apply</a></div>
 

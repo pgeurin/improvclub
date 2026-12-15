@@ -6,6 +6,23 @@
 <meta name="robots" content="noindex">
 <title>Improv Club application</title>
 <link rel="icon" type="image/png" href="img/favicon-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#111111">
+<!-- Link preview card. Update URLs to improvclubseattle.com when the domain is live. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Improv Club">
+<meta property="og:title" content="Improv Club">
+<meta property="og:description" content="An invite-only improv ensemble in Queen Anne, Seattle. Vetted players. Apply solo or as a group.">
+<meta property="og:url" content="https://pgeurin.github.io/improvclub/">
+<meta property="og:image" content="https://pgeurin.github.io/improvclub/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A yellow spray-painted comedy mask beside the words Improv Club.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Improv Club">
+<meta name="twitter:description" content="An invite-only improv ensemble in Queen Anne, Seattle. Vetted players. Apply solo or as a group.">
+<meta name="twitter:image" content="https://pgeurin.github.io/improvclub/img/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:ital,wght@0,400;0,600;0,800;1,400&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
@@ -110,6 +127,18 @@ footer small{font-size:13px}
 .btn.lg{font-size:24px;min-height:64px;padding-inline:20px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* mask stamps (spray-painted look) */
+.stamp{display:block;height:auto;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35));-webkit-mask:var(--grit) 0 0/260px;mask:var(--grit) 0 0/260px}
+footer .fwrap{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,36px);text-align:left}
+footer .fwrap .brand{justify-content:flex-start;font-size:clamp(28px,3vw,38px)}
+footer .fwrap p{margin:0 0 4px}
+footer .fstamp{flex:none;width:clamp(110px,11vw,150px);transform:rotate(-8deg)}
+.phead .ttl{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px)}
+.phead .hstamp{flex:none;width:clamp(84px,10vw,140px);transform:rotate(-7deg);filter:drop-shadow(0 6px 18px rgba(0,0,0,.7))}
+.phead .ttl h1{margin-bottom:0}
+.phead .ttl + p{margin-top:14px}
+@media(max-width:600px){.phead .hstamp{width:72px}}
 </style>
 </head>
 <body>
@@ -117,7 +146,7 @@ footer small{font-size:13px}
 
 <header class="phead" role="img" aria-label="A grimy concrete stairwell leads down to a rusty steel door."><div class="in">
 <span class="stencil">Improv Club</span>
-<h1>You're on the list. <em>Here's the application.</em></h1>
+<div class="ttl"><img class="stamp hstamp" src="img/mask-stamp.png" alt="" width="320" height="442"><h1>You're on the list. <em>Here's the application.</em></h1></div>
 <p>Takes about five minutes.</p>
 </div></header>
 
@@ -153,7 +182,7 @@ footer small{font-size:13px}
 </form>
 </div></section>
 
-<footer><a class="brand" href="index.html"><img src="img/mask.png" alt="" width="30" height="42">Improv Club</a><p>Rooms better filled with laughter.</p><small>&copy; King of Fun LLC</small></footer>
+<footer><div class="fwrap"><img class="stamp fstamp" src="img/mask-stamp.png" alt="" width="320" height="442" loading="lazy"><div><a class="brand" href="index.html">Improv Club</a><p>Rooms better filled with laughter.</p><small>&copy; King of Fun LLC</small></div></div></footer>
 <script>
 {
 const $=s=>document.querySelector(s);
