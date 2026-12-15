@@ -429,10 +429,8 @@ footer p{font-size:16px}footer small{font-size:14px}
 </div></div></div>
 <div class="copy"><div class="in">
 <h1 class="mark"><img src="img/wordmark.png" alt="Improv Club" width="1600" height="468" fetchpriority="high"></h1>
-<p class="sub"><span>An invite-only improv ensemble</span><i>&bull;</i><span>Queen Anne &amp; online</span></p>
-<div id="heroapply"><div class="two"><a class="btn lg" href="#apply-form" data-path="solo">Apply solo</a><a class="btn lg alt2 gapply" href="#apply-form" data-path="group">Apply as a group</a></div>
-<p class="fine">Vetted players.</p>
-<p class="gnote">Group of 2 or more? <a href="#group">Pick an open slot</a>, then apply as a group below.</p></div>
+<p class="sub"><span>Invite-only improv with vetted players</span><i>&bull;</i><span>Queen Anne &amp; online</span></p>
+<div id="heroapply"><div class="two"><a class="btn lg" href="#apply-form" data-path="solo">Apply solo</a><a class="btn lg alt2 gapply" id="hgroup" href="#group" data-path="group">Apply as a group</a></div></div>
 </div></div>
 </header>
 
@@ -573,7 +571,7 @@ const setSlot=v=>{
 slot=v;
 try{v?localStorage.setItem('ic-slot',v):localStorage.removeItem('ic-slot')}catch(e){}
 for(const b of document.querySelectorAll('.slot'))b.setAttribute('aria-pressed',String(b.dataset.s===slot));
-for(const a of document.querySelectorAll('.gapply')){a.textContent='Apply as a group';if(slot){const s=document.createElement('small');s.textContent=` for ${slot}`;a.append(s)}a.href='#apply-form';a.dataset.path='group'}
+for(const a of document.querySelectorAll('.gapply')){a.textContent='Apply as a group';if(slot){const s=document.createElement('small');s.textContent=` for ${slot}`;a.append(s)}a.href=a.id==='hgroup'&&!slot?'#group':'#apply-form';a.dataset.path='group'}
 const pk=$('#picked');pk.textContent=slot?'Your slot: ':'Pick a time that works for your group.';
 if(slot){const b=document.createElement('b');b.textContent=slot;pk.append(b)}
 for(const n of document.querySelectorAll('.gnote'))n.hidden=!!GROUP_PREFILL;
