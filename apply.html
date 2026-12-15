@@ -179,7 +179,7 @@ footer .fstamp{flex:none;width:clamp(110px,11vw,150px);transform:rotate(-8deg)}
 <div class="field"><label for="f-played">Have you played with anyone we'd know?</label><textarea id="f-played" name="played"></textarea></div>
 </div>
 <button class="btn lg" type="submit">Send application</button>
-<p class="fine">Invite-only. Vetted players.</p>
+<p class="fine">Vetted players.</p>
 </form>
 </div></section>
 
@@ -194,7 +194,7 @@ const APPLY_URL="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjK
 // While either is null, submitting shows the fallback card that links to the current Google Form. Nothing is claimed as sent.
 const APP_ACTION=null;
 const APP_ENTRY=null;
-const SOLO_TIMES=['Mondays 7–9pm (Queen Anne)','Tuesdays 7–9pm (Queen Anne)','Sundays online (Zoom)'];
+const SOLO_TIMES=['Mondays 7–9pm (Queen Anne, Seattle)','Tuesdays 7–9pm (Queen Anne, Seattle)','Sundays online (Zoom)'];
 const GROUP_TIMES=['Wednesday 7–9pm','Thursday 7–9pm','Friday 7–9pm','Saturday 11am–1pm','Saturday 1–3pm','Saturday 3–5pm','Sunday 11am–1pm','Sunday 1–3pm','Sunday 3–5pm'];
 const app=$('#app'),timeBox=$('#time-checks'),members=$('#f-members'),err=$('#times-err');
 const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
