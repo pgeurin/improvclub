@@ -310,6 +310,37 @@ footer .fstamp{flex:none;width:clamp(110px,11vw,150px);transform:rotate(-8deg)}
 .sigwrap{position:relative;max-width:640px;margin-inline:auto}
 .sigwrap .sstamp{position:absolute;z-index:2;bottom:-58px;right:-74px;width:112px;transform:rotate(14deg);-webkit-mask:none;mask:none}
 @media(max-width:700px){.sigwrap{margin-bottom:56px}.sigwrap .sstamp{width:72px;bottom:-78px;right:6px}}
+/* phone polish */
+@media(max-width:700px){
+body{padding-bottom:0}
+footer{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
+#apply-form{padding-bottom:48px}
+footer p{font-size:16px}footer small{font-size:14px}
+.mbar span{font-size:16px}
+.gnote{font-size:16px}
+.gnote a{padding-block:13px}
+.cta > div,.cta .btn{width:100%}
+.steps{gap:30px}.steps li::before{width:76px;height:76px;font-size:42px;margin-bottom:14px;border-width:3px}
+.signup .btn.lg{font-size:22px;padding-inline:12px}
+}
+@media(max-width:600px){
+.copy{padding-bottom:36px}
+.copy .gnote{font-size:16px;line-height:1.4}
+.stencil{font-size:16px}
+.facts span{font-size:16px}
+.sheet{padding:16px 14px 20px;transform:none}
+.day{grid-template-columns:40px repeat(3,minmax(0,1fr));gap:6px}
+.day h3{font-size:18px}.day h3 .dr{display:none}
+.slot{padding:6px 2px;white-space:nowrap;font-size:15px;letter-spacing:-.015em}
+.taken{white-space:nowrap;font-size:15px}.taken small{font-size:14px}
+}
+@media(max-width:600px) and (max-height:780px){
+.copy h1.mark{width:min(100%,280px);margin-bottom:10px}
+.sub{margin-bottom:14px}
+.copy .btn.lg{min-height:50px}
+.copy{padding-bottom:30px}
+}
+@media(max-width:440px){.grp .pic{aspect-ratio:2/1}}
 </style>
 </head>
 <body>
@@ -479,7 +510,7 @@ const GROUP_PREFILL=null; // unused: group apply stays on this page
 const week=[["Monday",[["7–9pm",0]]],["Tuesday",[["7–9pm",0]]],["Wednesday",[["7–9pm",1]]],["Thursday",[["7–9pm",1]]],["Friday",[["7–9pm",1]]],["Saturday",[["11am–1pm",1],["1–3pm",1],["3–5pm",1]]],["Sunday",[["11am–1pm",1],["1–3pm",1],["3–5pm",1]]]];
 const label=(d,s)=>`${d} ${s[0]}`;
 const open=week.flatMap(([d,ss])=>ss.filter(s=>s[1]).map(s=>label(d,s)));
-$('#sheet').innerHTML=week.map(([d,ss])=>`<div class="day"><h3>${d}</h3>${ss.map(s=>s[1]?`<button class="slot" type="button" aria-pressed="false" data-s="${label(d,s)}" aria-label="${label(d,s)}">${s[0]}</button>`:`<div class="taken"><s>${s[0]}</s><small>Taken</small></div>`).join('')}</div>`).join('');
+$('#sheet').innerHTML=week.map(([d,ss])=>`<div class="day"><h3>${d.slice(0,3)}<span class="dr">${d.slice(3)}</span></h3>${ss.map(s=>s[1]?`<button class="slot" type="button" aria-pressed="false" data-s="${label(d,s)}" aria-label="${label(d,s)}">${s[0]}</button>`:`<div class="taken"><s>${s[0]}</s><small>Taken</small></div>`).join('')}</div>`).join('');
 let slot=null;
 try{const v=localStorage.getItem('ic-slot');if(open.includes(v))slot=v}catch(e){}
 const setSlot=v=>{
