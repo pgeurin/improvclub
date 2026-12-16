@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://improvclubseattle.com/img/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:ital,wght@0,400;0,600;0,800;1,400&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:ital,wght@0,400;0,600;0,800;1,400&family=Nothing+You+Could+Do&family=Stardos+Stencil:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#121110;--bg2:#1a1917;--ink:#f1ead8;--soft:#b9b1a0;--y:#f5c400;--y2:#ffd633;--paper:#e8e0cb;--pink:#141210;
 --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -133,31 +133,44 @@ nav .in{position:relative;display:flex;align-items:center;justify-content:space-
 .line em{font-style:normal;color:var(--y)}
 .what .lede{font-size:clamp(17px,1.5vw,20px);color:#ded6c4}
 .what .sell{margin-top:0;padding-left:14px;border-left:5px solid var(--y);font:800 clamp(21px,2vw,27px)/1.25 Figtree,sans-serif;color:var(--y)}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(40px,5vw,64px)}
-.facts .paper{padding:22px 18px 24px}
-.facts .paper:nth-child(odd){transform:rotate(-1.2deg)}
-.facts .paper:nth-child(even){transform:rotate(1deg) translateY(8px)}
-.facts .paper:nth-child(3){background:var(--y)}
-.facts b{display:block;font:400 26px/1.05 Anton,sans-serif;margin-bottom:8px}
-.facts span{font-size:15.5px;line-height:1.4;display:block}
 .cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-top:clamp(48px,6vw,80px);padding:26px clamp(20px,3vw,36px);border:2px dashed var(--y);background:rgba(0,0,0,.25)}
-#cta1{justify-content:center;margin-top:clamp(32px,4vw,52px);padding:0;border:0;background:none}
+#cta1{margin-top:24px;padding:0;border:0;background:none}
 .cta p{margin:0;font:400 clamp(26px,3vw,38px)/1.1 Anton,sans-serif}
 .cta .fine{font:16px Figtree,sans-serif;color:var(--soft);margin-top:6px}
 /* compare */
-.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
-.col{padding:30px 26px 34px}
-.col:nth-child(1){transform:rotate(-.8deg)}
-.col:nth-child(2){transform:rotate(.7deg);margin-top:18px}
-.col.club{background:var(--y);transform:rotate(-.4deg)}
-.col h3{font-size:clamp(30px,3vw,40px);margin-bottom:12px}
-.col ul{list-style:none;margin:0;padding:0}
-.col li{padding:9px 0 9px 32px;border-top:1px solid rgba(20,18,16,.18);position:relative;font-size:16.5px;line-height:1.4}
-.col:not(.club){background-image:linear-gradient(rgba(232,224,203,.62),rgba(232,224,203,.62)),var(--noise)} /* lighter paper so the grey text passes 4.5:1 */
-.col:not(.club) li{padding-left:0;color:#504c46}
-.col.club{--x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2.5 10.5 L8 16 L17.5 3.5' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.col.club li::before{content:"";position:absolute;left:2px;top:12px;width:18px;height:18px;background:#141210;-webkit-mask:var(--x) center/contain no-repeat;mask:var(--x) center/contain no-repeat}
-.quotes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);margin-top:clamp(48px,6vw,80px);align-items:center}
+/* yellow flyer: everything on the sheet is sized in cqw, so type and art scale as one printed piece */
+.wall{position:relative;isolation:isolate;overflow:hidden;background:#0f0e0d;padding:clamp(30px,3vw,48px) 0 clamp(64px,7vw,104px)}
+.wallbg img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.wall::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(0,0,0,.55) 100%)}
+.scrap{position:absolute;z-index:-1;height:auto;pointer-events:none}
+.s1{width:clamp(150px,19vw,300px);right:-3.5vw;top:-40px;transform:rotate(196deg)}
+.s2{width:clamp(90px,11vw,170px);left:-2.6vw;top:calc(min(96vw,1290px)*.5);transform:rotate(14deg)}
+.s3{width:clamp(130px,16vw,250px);left:24vw;top:calc(min(96vw,1290px)*.66);transform:rotate(-7deg)}
+.flyer{container-type:inline-size;position:relative;width:min(96vw,1290px);margin:0 auto}
+.sheet-y{position:relative;aspect-ratio:2640/1840;transform:rotate(-2deg);color:#141210}
+.sheet-y picture,.sheet-y picture img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sheet-y .wear{z-index:2;pointer-events:none}
+.ink{position:absolute;z-index:1;left:6.4cqw;top:7.9cqw;width:52cqw}
+.ink h2{margin:0;color:#141210;font:400 10.5cqw/1 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:-.005em;white-space:nowrap}
+.ink h2 span{display:block}
+.intro{position:relative;margin:1.5cqw 0 0;max-width:none;width:46cqw;font:700 2.04cqw/1.36 Figtree,sans-serif}
+.sig{display:block;width:max-content;margin:.9cqw 0 0 .4cqw;font:400 3.9cqw/1 "Nothing You Could Do",cursive;white-space:nowrap}
+.sig b{display:inline-block;font-weight:400;transform:rotate(-7deg);-webkit-text-stroke:.11cqw #141210}
+.sig small{font:600 1.75cqw/1 Figtree,sans-serif}
+.ink ul{list-style:none;margin:1.1cqw 0 0;padding:0;font:800 2.4cqw/1.15 Figtree,sans-serif;letter-spacing:-.01em}
+.ink li{padding:.86cqw 0;border-top:.17cqw solid #141210}
+@media (max-width:759px){
+.wall{padding:34px 0 56px}.s2{top:calc(min(100vw,540px)*1.75)}.s3{top:calc(min(100vw,540px)*2.42)}
+.flyer{width:min(100%,540px)}
+.sheet-y{aspect-ratio:1200/3040;transform:rotate(-1.1deg)}
+.ink{left:7.2cqw;top:8.4cqw;width:82cqw}
+.ink h2{font-size:16cqw;line-height:1.02}
+.intro{margin-top:3.6cqw;width:80cqw;font-size:5cqw;line-height:1.36}
+.sig{margin:1cqw 0 0 1cqw;font-size:9.6cqw}.sig b{-webkit-text-stroke-width:.28cqw}.sig small{font-size:4.4cqw}
+.ink ul{margin-top:2.6cqw;font-size:5.65cqw;line-height:1.16}
+.ink li{padding:2.5cqw 0;border-top-width:.55cqw}
+}
+.quotes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);margin-top:clamp(44px,5vw,72px);align-items:center}
 .q{margin:0;display:grid;grid-template-columns:clamp(110px,13vw,170px) minmax(0,1fr);gap:0;align-items:stretch}
 .q img{width:100%;height:100%;object-fit:cover;display:block;clip-path:var(--torn)}
 .q blockquote{margin:0;padding:24px 26px 26px;font:600 clamp(18px,1.7vw,22px)/1.4 Figtree,sans-serif;display:flex;align-items:center}
@@ -177,7 +190,7 @@ nav .in{position:relative;display:flex;align-items:center;justify-content:space-
 .saylabel{margin:clamp(40px,5vw,60px) 0 16px}
 .books{display:flex;align-items:center;gap:26px;margin-top:26px}.covers{display:flex;gap:12px;flex:none}.covers img{display:block;height:190px;width:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.7))}.covers img:first-child{transform:rotate(-2deg)}.covers img:last-child{transform:rotate(1.5deg)}
 @media(max-width:1000px){.books{flex-direction:column;align-items:flex-start;gap:20px}}
-.members{margin-top:clamp(40px,5vw,60px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}.member{margin:0;padding:28px 32px 32px;text-align:center;transform:rotate(-.6deg);display:flex;flex-direction:column;justify-content:center}.member + .member{transform:rotate(.5deg)}.member blockquote{text-wrap:balance}@media(max-width:700px){.members{grid-template-columns:minmax(0,1fr)}}.member blockquote{margin:0 0 12px;font:600 clamp(19px,1.8vw,24px)/1.4 Figtree,sans-serif}.member figcaption{font:800 16px/1.3 Figtree,sans-serif}
+.members{margin-top:clamp(40px,5vw,60px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}#what{padding-block:clamp(56px,6.5vw,96px)}.what .line{text-wrap:balance}.member{margin:0;padding:28px 32px 32px;text-align:center;transform:rotate(-.6deg);display:flex;flex-direction:column;justify-content:center}.member + .member{transform:rotate(.5deg)}.member blockquote{text-wrap:balance}@media(max-width:700px){.members{grid-template-columns:minmax(0,1fr)}}.member blockquote{margin:0 0 12px;font:600 clamp(19px,1.8vw,24px)/1.4 Figtree,sans-serif}.member figcaption{font:800 16px/1.3 Figtree,sans-serif}
 .says{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);align-items:stretch}
 .says figure{margin:0;padding:24px 26px 28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .says figure:nth-child(1){transform:rotate(-.6deg)}.says figure:nth-child(2){transform:rotate(.5deg)}.says figure:nth-child(3){transform:rotate(-.4deg)}
@@ -196,10 +209,10 @@ nav .in{position:relative;display:flex;align-items:center;justify-content:space-
 .grp p{margin:0;font-size:16px;line-height:1.45}
 .grp:nth-child(1){transform:rotate(-1deg)}.grp:nth-child(2){transform:rotate(.8deg) translateY(10px)}.grp:nth-child(3){transform:rotate(-.5deg)}
 .weekly{margin:34px 0 0;color:var(--soft)}
-.dues{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(48px,6vw,80px);padding-top:clamp(36px,5vw,56px);border-top:1px solid rgba(241,234,216,.12)}
-.dues .price{font:400 clamp(52px,6vw,84px)/.9 Anton,sans-serif;color:var(--y);margin:0;white-space:nowrap}
-.dues h3{font-size:clamp(28px,3vw,38px);margin-bottom:8px}
-.dues p{color:#ded6c4;margin:0;font-size:clamp(18px,1.6vw,22px);max-width:40ch}
+/* closing note between the form and the footer */
+.dues{display:flex;align-items:center;justify-content:center;gap:10px 24px;padding:clamp(32px,4vw,48px) 16px;background:#0a0908;border-bottom:1px solid rgba(241,234,216,.14)}
+.dues h2{font-size:clamp(28px,2.6vw,36px);margin:0}
+.dues p{color:#ded6c4;margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.45;text-wrap:balance}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;list-style:none;margin:0;padding:0;counter-reset:s;position:relative}
 .steps::before{content:"";position:absolute;left:4%;right:4%;top:44px;height:14px;background:repeating-linear-gradient(-45deg,var(--y) 0 12px,#111 12px 24px);transform:rotate(-.6deg)}
@@ -272,7 +285,6 @@ footer small{font-size:13px}
 .thanks p{font-size:18px;max-width:40ch;color:#141210}
 .thanks .btn{margin-top:6px;color:#0d0c0a;text-decoration:none}
 .mbar{display:none}
-@media(max-width:1100px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts .paper:nth-child(n){transform:rotate(-.6deg)}}
 /* the answer hangs in the space above the slot */
 @media(max-width:900px){
 .say{z-index:5;right:2vw;bottom:calc(100% - var(--sy) + 12px);max-width:calc(100vw - 20px);padding:7px 10px 8px;font-size:14px;line-height:1.2;white-space:nowrap;transform:scale(.9)}
@@ -291,7 +303,7 @@ footer small{font-size:13px}
 .hero::before{content:"";position:absolute;z-index:2;inset:0 0 auto;height:calc(var(--wt) + 10px);pointer-events:none;background:linear-gradient(rgba(11,10,9,.82) 55%,transparent)}
 .hframe::after{display:none}
 .hero::after{content:"";position:absolute;z-index:2;inset:auto 0 0;height:170px;pointer-events:none;background:linear-gradient(transparent,rgba(11,10,9,.58) 34%,rgba(11,10,9,.94) 66%)}
-.stage{--sx:52.441%;--sy:22.070%;--sw:14.453%;--sh:2.995%;--kx:58.6%;--ky:48.9%;--plate:url(img/plate-tall.png)}
+.stage{--sx:52.441%;--sy:22.070%;--sw:14.453%;--sh:2.995%;--kx:58.2%;--ky:29.2%;--plate:url(img/plate-tall.png)}
 .copy{inset:12px var(--pad) 14px;width:auto;pointer-events:none}.copy a{pointer-events:auto}
 .copy .in{height:100%;display:flex;flex-direction:column}
 .copy h1.mark{width:var(--mw);margin:0 auto auto}
@@ -299,9 +311,9 @@ footer small{font-size:13px}
 .copy .two{flex-wrap:nowrap;gap:8px}
 .copy .two .btn.lg{flex:1 1 0;min-height:48px;padding:6px 4px;flex-direction:column;gap:2px;font-size:clamp(16px,4.7vw,20px);text-align:center}
 .copy .gapply small{font-size:13px;line-height:1.1}
-/* small button on the bare foot of the door; the whole door takes the tap */
-.knock{min-width:0;min-height:0;height:clamp(27px,calc(var(--iw)*.07),38px);padding:0 12px;border-width:2px;font-size:clamp(14px,calc(var(--iw)*.032),18px)}
-.knock::before{content:"";position:absolute;inset:auto auto -6px 50%;width:calc(var(--iw)*.4);height:calc(var(--iw)*.65);transform:translateX(-50%)}
+/* small button in the gap between the slot and the mask; the whole door takes the tap */
+.knock{min-width:0;min-height:0;height:calc(var(--iw)*.05);padding:0 calc(var(--iw)*.024);border-width:2px;font-size:calc(var(--iw)*.0315);transform:translate(-50%,-50%);box-shadow:none}
+.knock::before{content:"";position:absolute;inset:calc(50% - var(--iw)*.27) auto auto 50%;width:calc(var(--iw)*.4);height:calc(var(--iw)*.65);transform:translateX(-50%)}
 .say{--bx:calc(50vw - var(--ix));right:auto;left:var(--bx);transform:translateX(-50%) scale(.9)}
 .say.on{transform:translateX(-50%)}
 .say:not(.q2){left:calc(var(--sx) + var(--sw)*.75)}
@@ -312,8 +324,7 @@ footer small{font-size:13px}
 @media(max-width:900px){.links a[href="#teacher"]{display:none}}
 @media(max-width:820px){
 .what{grid-template-columns:minmax(0,1fr)}
-.cmp{grid-template-columns:minmax(0,1fr)}.col:nth-child(2){margin-top:0}
-.quotes,.says{grid-template-columns:minmax(0,1fr)}
+.says{grid-template-columns:minmax(0,1fr)}
 .groups{grid-template-columns:minmax(0,1fr)}.grp:nth-child(n){transform:rotate(-.6deg)}
 .grp{flex-direction:row}.grp .pic{aspect-ratio:auto;width:38%;flex:none;border-bottom:0;border-right:3px solid #141210;margin:4px 0 4px 4px}
 }
@@ -338,7 +349,6 @@ nav{display:none}html{scroll-padding-top:12px}
 .mbar span{font:600 15px Figtree,sans-serif;color:var(--ink)}
 .mbar a{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;background:var(--y);color:#0d0c0a;text-decoration:none;font:800 20px Figtree,sans-serif}
 .mbar.off{transform:translateY(110%);visibility:hidden}
-.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .cta{flex-direction:column;align-items:flex-start}
 .sheet{grid-template-columns:minmax(0,1fr);padding:18px 18px 22px}
 .day{display:grid;grid-template-columns:96px repeat(3,minmax(0,1fr));gap:8px;padding:10px 0;border-left:0;border-top:1px dashed rgba(20,18,16,.3)}
@@ -349,10 +359,10 @@ nav{display:none}html{scroll-padding-top:12px}
 .pick > div{width:100%}.pick .btn{width:100%}
 .signup,.thanks{transform:none}
 .steps{grid-template-columns:minmax(0,1fr);gap:34px}.steps::before{display:none}
-.dues{grid-template-columns:minmax(0,1fr)}
-.q{grid-template-columns:96px minmax(0,1fr)}
+.dues{flex-direction:column;text-align:center}
+.quotes{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:96px minmax(0,1fr)}
 }
-@media(max-width:440px){.grp{flex-direction:column}.grp .pic{width:auto;aspect-ratio:16/9;border-right:0;border-bottom:3px solid #141210;margin:4px 4px 0}.btn.lg{padding-inline:30px}.facts b{font-size:23px}}
+@media(max-width:440px){.grp{flex-direction:column}.grp .pic{width:auto;aspect-ratio:16/9;border-right:0;border-bottom:3px solid #141210;margin:4px 4px 0}.btn.lg{padding-inline:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* mask stamps (spray-painted look) */
@@ -378,7 +388,6 @@ footer p{font-size:16px}footer small{font-size:14px}
 }
 @media(max-width:600px){
 .stencil{font-size:16px}
-.facts span{font-size:16px}
 .sheet{padding:16px 14px 20px;transform:none}
 .day{grid-template-columns:40px repeat(3,minmax(0,1fr));gap:6px}
 .day h3{font-size:18px}.day h3 .dr{display:none}
@@ -456,21 +465,38 @@ footer p{font-size:16px}footer small{font-size:14px}
 <div class="what">
 <div><span class="stencil">What it is</span>
 <p class="line">It's got the feedback and curriculum of a class, but with the <em>community of an indie team.</em></p></div>
-<div class="lede"><p class="sell">Every player is hand-picked, so you're always on stage with people you want to play with.</p><p>We get together every week to get better at improv and have fun doing it.</p></div>
+<div class="lede"><p class="sell">Every player is hand-picked, so you're always on stage with people you want to play with.</p><p>We get together every week to get better at improv and have fun doing it.</p>
+<div class="cta" id="cta1"><a class="btn" href="#apply-form" data-path="solo">Apply to join</a></div></div>
 </div>
-<div class="facts" id="facts"></div>
 <div class="members">
 <figure class="paper member"><blockquote>&ldquo;I've never enjoyed being yelled at so much.&rdquo;</blockquote><figcaption>Ben, after the first night</figcaption></figure>
 <figure class="paper member"><blockquote>&ldquo;Was so fun to meet a bunch of new talented funny people&rdquo;</blockquote><figcaption>Matt, after the first night</figcaption></figure>
 </div>
-<div class="cta" id="cta1"><a class="btn" href="#apply-form" data-path="solo">Apply to join</a></div>
 </div></section>
 
 <div class="tw"><div class="tape r"></div></div>
 
-<section class="band dk" id="why"><div class="in">
-<div class="head"><h2>Classes, indie teams, or the club</h2><p>We kept the best part of each and left the rest at the door.</p></div>
-<div class="cmp" id="cmp"></div>
+<section class="wall" id="why" aria-labelledby="why-h">
+<picture class="wallbg"><source media="(max-width:759px)" srcset="img/flyer-wall-sm.webp"><img src="img/flyer-wall.webp" alt="" loading="lazy"></picture>
+<img class="scrap s1" src="img/scrap-burst.webp" alt="" width="560" height="620" loading="lazy">
+<img class="scrap s2" src="img/scrap-yellow.webp" alt="" width="380" height="460" loading="lazy">
+<img class="scrap s3" src="img/scrap-burst.webp" alt="" width="560" height="620" loading="lazy">
+<div class="flyer"><div class="sheet-y">
+<picture><source media="(max-width:759px)" srcset="img/flyer-tall.webp"><img src="img/flyer-wide.webp" alt="A man laughing hard, printed in black dots on a torn yellow flyer." loading="lazy"></picture>
+<div class="ink">
+<h2 id="why-h"><span>Classes end. </span><span>This doesn't.</span></h2>
+<p class="intro">I love classes. I teach them. I just wanted one where you get to keep your people. <span class="sig"><b>Phil</b><small>, your teacher</small></span></p>
+<ul role="list">
+<li>Only play with people you like playing with.</li>
+<li>Your group stays together.</li>
+<li>Student-steered curriculum.</li>
+<li>You get real notes, kindly.</li>
+<li>The whole night is for playing.</li>
+</ul>
+</div>
+<picture class="wear"><source media="(max-width:759px)" srcset="img/flyer-wear-tall.webp"><img src="img/flyer-wear-wide.webp" alt="" loading="lazy"></picture>
+</div></div>
+<div class="in">
 <div class="quotes">
 <figure class="q"><img src="img/laughing-woman.jpg" alt="" loading="lazy"><blockquote class="paper">&ldquo;It's gonna feel secret, shady, and great.&rdquo;</blockquote></figure>
 <figure class="q"><img src="img/hands-in-light.jpg" alt="" loading="lazy"><blockquote class="paper">&ldquo;People want to play with their friends. That's the whole point.&rdquo;</blockquote></figure>
@@ -515,7 +541,6 @@ footer p{font-size:16px}footer small{font-size:14px}
 <div class="head"><h2>Where &amp; when</h2><p>Three groups, same idea. In person in Queen Anne, Seattle, or online on Zoom.</p></div>
 <div class="groups" id="groups"></div>
 <p class="weekly">Every group meets weekly, except holidays.</p>
-<div class="dues"><h3 class="price">Dues</h3><p>Monthly dues, less than most improv classes. Details after you try it out.</p></div>
 </div></section>
 
 <div class="tw"><div class="tape"></div></div>
@@ -562,6 +587,7 @@ footer p{font-size:16px}footer small{font-size:14px}
 </div>
 </div></section>
 
+<aside class="dues" aria-labelledby="dues-h"><h2 id="dues-h">Dues</h2><p>Monthly dues, less than most improv classes. Details after you try it out.</p></aside>
 <footer><div class="fwrap"><img class="stamp fstamp" src="img/mask-stamp.png" alt="" width="320" height="442" loading="lazy"><div><a class="brand" href="#top">Improv Club</a><p>Rooms better filled with laughter.</p><small>&copy; King of Fun LLC</small></div></div></footer>
 
 <div class="mbar off" id="mbar"><span>Vetted players.</span><a href="#apply-form">Apply</a></div>
@@ -569,10 +595,6 @@ footer p{font-size:16px}footer small{font-size:14px}
 <script>
 {
 const $=s=>document.querySelector(s);
-const facts=[["Get real feedback","Class-style notes and a real curriculum."],["Take on fun challenges","Little ones, to measure your improvement."],["Play with the same people","Week to week, so you build trust and a shared language."],["Skip the show","It's all practice. Your ensemble can choose to do a show, but it's never required."]];
-$('#facts').innerHTML=facts.map(f=>`<div class="paper"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
-const cmp=[["Classes","",["Group restarts every 2 months","Teachers don't know what you already learned","Everyone knows different things","Class time goes to show prep","Students can't steer what's taught","Open to the public, so trust is low","Shows are scary and often bad"]],["Indie teams","",["Hard to learn new skills","Hard to get feedback","Hard to lead a group of peers"]],["Improv Club","club",["The class's feedback","The class's curriculum","The indie team's community","Same players week to week","No show prep, just practice"]]];
-$('#cmp').innerHTML=cmp.map(c=>`<div class="col paper ${c[1]}"><h3>${c[0]}</h3><ul>${c[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 const groups=[["Tuesdays","7–9pm","Queen Anne, Seattle. Running since Oct 27.","laughing-man"],["Mondays","7–9pm","Queen Anne, Seattle. Our newest group.","mirror-ball"],["Sundays","1.5 hours, on Zoom","Online. Time set with the group.","video-call"]];
 $('#groups').innerHTML=groups.map(g=>`<div class="grp paper"><div class="pic"><img src="img/${g[3]}.jpg" alt="" loading="lazy"></div><div class="tx"><span class="day">${g[0]}</span><span class="tm">${g[1]}</span><p>${g[2]}</p></div></div>`).join('');
 const steps=[["Apply","Solo, or as a group."],["Try it out","Come play a session as a guest."],["Stay if you love it","That's it. Welcome to the ensemble."]];
