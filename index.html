@@ -170,11 +170,13 @@ nav .in{position:relative;display:flex;align-items:center;justify-content:space-
 .ink ul{margin-top:2.6cqw;font-size:5.65cqw;line-height:1.16}
 .ink li{padding:2.5cqw 0;border-top-width:.55cqw}
 }
-.quotes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);margin-top:clamp(44px,5vw,72px);align-items:center}
-.q{margin:0;display:grid;grid-template-columns:clamp(110px,13vw,170px) minmax(0,1fr);gap:0;align-items:stretch}
-.q img{width:100%;height:100%;object-fit:cover;display:block;clip-path:var(--torn)}
-.q blockquote{margin:0;padding:24px 26px 26px;font:600 clamp(18px,1.7vw,22px)/1.4 Figtree,sans-serif;display:flex;align-items:center}
-.q:nth-child(1){transform:rotate(-1deg)}.q:nth-child(2){transform:rotate(1.2deg)}
+/* pull quotes: one pasted print each, the words on a torn strip stuck over its foot */
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3.4vw,48px);margin-top:clamp(44px,5vw,72px);align-items:start}
+.q{margin:0}
+.q img{width:100%;height:auto;display:block;clip-path:var(--torn);filter:brightness(.86)}
+.q blockquote{position:relative;width:88%;margin:-58px 0 0 -2%;padding:18px 24px 22px;background:#cbc2ad var(--noise) 0 0/200px;clip-path:var(--torn);color:#141210;font:800 clamp(21px,2.1vw,30px)/1.25 Figtree,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.q:nth-child(2) blockquote{margin-left:14%}
+.q:nth-child(1){transform:rotate(-1deg)}.q:nth-child(2){transform:rotate(.9deg)}
 /* teacher */
 .teach{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center}
 .portrait{transform:rotate(-1.2deg);filter:drop-shadow(0 18px 34px rgba(0,0,0,.6))}
@@ -338,7 +340,7 @@ nav{display:none}html{scroll-padding-top:12px}
 .pick > div{width:100%}.pick .btn{width:100%}
 .steps{grid-template-columns:minmax(0,1fr);gap:34px}.steps::before{display:none}
 .dues{flex-direction:column;text-align:center}
-.quotes{grid-template-columns:minmax(0,1fr)}.q{grid-template-columns:96px minmax(0,1fr)}
+.quotes{grid-template-columns:minmax(0,1fr)}.q blockquote{width:92%;margin-top:-40px;padding:14px 18px 18px}.q:nth-child(2) blockquote{margin-left:10%}
 }
 @media(max-width:440px){.grp{flex-direction:column}.grp .pic{width:auto;aspect-ratio:16/9;border-right:0;border-bottom:3px solid #141210;margin:4px 4px 0}.btn.lg{padding-inline:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
@@ -472,8 +474,8 @@ footer p{font-size:16px}footer small{font-size:14px}
 </div></div>
 <div class="in">
 <div class="quotes">
-<figure class="q"><img src="img/laughing-woman.jpg" alt="" loading="lazy"><blockquote class="paper">&ldquo;It's gonna feel secret, shady, and great.&rdquo;</blockquote></figure>
-<figure class="q"><img src="img/hands-in-light.jpg" alt="" loading="lazy"><blockquote class="paper">&ldquo;People want to play with their friends. That's the whole point.&rdquo;</blockquote></figure>
+<figure class="q"><img src="img/door-ajar.jpg" alt="A door left ajar in a dark hallway, light spilling out." width="1080" height="720" loading="lazy"><blockquote>&ldquo;It's gonna feel secret, shady, and great.&rdquo;</blockquote></figure>
+<figure class="q"><img src="img/friends-laughing.jpg" alt="Three friends in a heap on the floor, laughing hard." width="1080" height="720" loading="lazy"><blockquote>&ldquo;People want to play with their friends. That's the whole point.&rdquo;</blockquote></figure>
 </div>
 </div></section>
 
