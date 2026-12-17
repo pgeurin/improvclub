@@ -66,7 +66,7 @@ root.insertAdjacentHTML('beforeend',`
 <fieldset class="q"><legend>Applying solo or as a group?</legend>
 <div class="path"><label><input type="radio" name="path" value="solo" required><span>Solo</span></label><label><input type="radio" name="path" value="group"><span>As a group</span></label></div>
 <p class="hint">A group is two or more of you, starting a new group at an open time.</p></fieldset>
-<fieldset class="q group-only" hidden><legend>Which open times work for your group?</legend><p class="hint">Pick as many as you like.</p><div class="checks">${opts('gtime','checkbox',GROUP_TIMES)}</div></fieldset>
+<fieldset class="q group-only" hidden><legend>Which open times work for your group?</legend><div class="checks">${opts('gtime','checkbox',GROUP_TIMES)}</div></fieldset>
 <div class="field group-only" hidden><label for="f-members">Who's in your group?</label><textarea id="f-members" name="members" placeholder="Names, and a phone or email for each person"></textarea></div>
 <fieldset class="q solo-only" hidden><legend>Which groups could you make?</legend><div class="checks">${opts('sgroups','checkbox',SOLO_GROUPS)}</div></fieldset>
 <div class="row2">
