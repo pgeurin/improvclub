@@ -228,6 +228,8 @@ nav .in{position:relative;display:flex;align-items:center;justify-content:space-
 #apply{text-align:center;background:radial-gradient(ellipse 60% 75% at 50% 55%,rgba(10,9,8,.72),rgba(10,9,8,.25) 75%),linear-gradient(transparent 70%,#0f0e0d),#0c0b0a url(img/theater-seats.jpg) center/cover;padding-block:clamp(88px,12vw,176px)}
 #apply .mask{width:clamp(110px,12vw,150px);height:auto;display:block;margin:0 auto 24px}
 #apply .btn.alt2{background:rgba(10,9,8,.92)}
+#join h2{margin:0 0 6px;font-size:clamp(46px,6vw,76px);text-shadow:0 2px 14px #000}
+#join .lead{margin:0 auto 20px;font-size:clamp(19px,1.8vw,23px);font-weight:600;line-height:1.35;text-wrap:balance;text-shadow:0 1px 8px #000,0 0 3px #000}
 #apply .gnote{color:var(--ink);font-size:17px;margin-top:18px;text-shadow:0 1px 8px #000,0 0 3px #000}
 footer{background:#0a0908;text-align:center;padding:40px 16px 56px;color:var(--soft);font-size:15px}
 footer .brand{justify-content:center;margin-bottom:6px}
@@ -372,9 +374,10 @@ footer p{font-size:16px}footer small{font-size:14px}
 }
 @media(max-width:440px){.grp .pic{aspect-ratio:2/1}}
 </style>
+<link rel="stylesheet" href="join.css">
 </head>
 <body>
-<nav id="nav"><div class="in"><a class="brand" href="#top"><img src="img/mask.png" alt="" width="30" height="42">Improv Club</a><div class="links"><a href="#what">The club</a><a href="#teacher">Your teacher</a><a href="#when">Where &amp; when</a><a href="#in">Getting in</a><a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Apply</a></div></div></nav>
+<nav id="nav"><div class="in"><a class="brand" href="#top"><img src="img/mask.png" alt="" width="30" height="42">Improv Club</a><div class="links"><a href="#what">The club</a><a href="#teacher">Your teacher</a><a href="#when">Where &amp; when</a><a href="#in">Getting in</a><a class="go" data-apply="solo" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Apply</a></div></div></nav>
 
 <header class="hero" id="top">
 <div class="hframe"><div class="hpic"><div class="hclip"><div class="stage" id="stage">
@@ -425,13 +428,13 @@ footer p{font-size:16px}footer small{font-size:14px}
 </svg>
 </div><div class="plate"></div></div>
 </div></div>
-<div class="stage ui" id="ui"><div class="say" id="say" aria-live="polite"><b>Password?</b><span data-q2>&hellip;No? Then who sent you?</span><a data-q2 href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Nobody yet. Apply here</a></div>
+<div class="stage ui" id="ui"><div class="say" id="say" aria-live="polite"><b>Password?</b><span data-q2>&hellip;No? Then who sent you?</span><a data-q2 data-apply="solo" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Nobody yet. Apply here</a></div>
 <button class="knock" id="knock" type="button">Knock</button>
 </div></div></div>
 <div class="copy"><div class="in">
 <h1 class="mark"><img src="img/wordmark.png" alt="Improv Club" width="1600" height="468" fetchpriority="high"></h1>
 <p class="sub"><span>Invite-only improv with vetted players</span><i>&bull;</i><span>Queen Anne &amp; online</span></p>
-<div id="heroapply"><div class="two"><a class="btn lg" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Apply solo</a><a class="btn lg alt2 gapply" id="hgroup" href="#group">Apply as a group</a></div></div>
+<div id="heroapply"><div class="two"><a class="btn lg" data-apply="solo" data-solo href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Apply solo</a><a class="btn lg alt2 gapply" id="hgroup" href="#group">Apply as a group</a></div></div>
 </div></div>
 </header>
 
@@ -442,7 +445,7 @@ footer p{font-size:16px}footer small{font-size:14px}
 <div><span class="stencil">What it is</span>
 <p class="line">It's got the feedback and curriculum of a class, but with the <em>community of an indie team.</em></p></div>
 <div class="lede"><p class="sell">Every player is hand-picked, so you're always on stage with people you want to play with.</p><p>We get together every week to get better at improv and have fun doing it.</p>
-<div class="cta" id="cta1"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Apply to join</a></div></div>
+<div class="cta" id="cta1"><a class="btn" data-apply="solo" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Apply to join</a></div></div>
 </div>
 <div class="members">
 <figure class="paper member"><blockquote>&ldquo;I've never enjoyed being yelled at so much.&rdquo;</blockquote><figcaption>Ben, after the first night</figcaption></figure>
@@ -521,7 +524,7 @@ footer p{font-size:16px}footer small{font-size:14px}
 <div class="sheet paper" id="sheet" role="group" aria-label="Open time slots"></div>
 <div class="pick">
 <div aria-live="polite"><p class="picked" id="picked">Pick a time that works for your group.</p></div>
-<div><a class="btn gapply" id="gbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Apply as a group</a></div>
+<div><a class="btn gapply" id="gbtn" data-apply="group" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Apply as a group</a></div>
 </div>
 </div></section>
 
@@ -531,7 +534,7 @@ footer p{font-size:16px}footer small{font-size:14px}
 <div class="head"><h2>How you get in</h2></div>
 <ol class="steps" id="steps"></ol>
 <p class="alt"><span>If one group isn't a fit, we can find you a spot in another group.</span></p>
-<div class="cta" id="cta2"><div><p>Step one takes a few minutes.</p></div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Start your application</a></div>
+<div class="cta" id="cta2"><div><p>Step one takes a few minutes.</p></div><a class="btn" data-apply="solo" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Start your application</a></div>
 </div></section>
 
 <section class="band" id="cult" aria-labelledby="cult-h"><div class="in">
@@ -547,14 +550,18 @@ footer p{font-size:16px}footer small{font-size:14px}
 
 <section class="band" id="apply" aria-label="Apply"><div class="in">
 <img class="mask" src="img/mask.png" alt="" width="185" height="256" loading="lazy">
-<div class="two c" id="form"><a class="btn lg" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Open the application</a><a class="btn lg alt2 gapply" href="#group">Apply as a group</a></div>
+<div id="join" data-lead="Start with your email, then fill in the application right here. I'll also email you a link to finish later.">
+<h2 id="join-h">Want in?</h2>
+<div class="nojs"><div class="two c" id="form"><a class="btn lg" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Open the application</a><a class="btn lg alt2 gapply" href="#group">Apply as a group</a></div></div>
+</div>
 </div></section>
 
 <aside class="dues" aria-labelledby="dues-h"><h2 id="dues-h">Dues</h2><p>Monthly dues, less than most improv classes. Details after you try it out.</p></aside>
 <footer><div class="fwrap"><img class="stamp fstamp" src="img/mask-stamp.png" alt="" width="320" height="442" loading="lazy"><div><a class="brand" href="#top">Improv Club</a><small style="display:block">&copy; King of Fun LLC</small></div></div></footer>
 
-<div class="mbar off" id="mbar"><span>Vetted players.</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Apply</a></div>
+<div class="mbar off" id="mbar"><span>Vetted players.</span><a data-apply="solo" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Apply</a></div>
 
+<script src="join.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -575,10 +582,20 @@ slot=v;
 try{v?localStorage.setItem('ic-slot',v):localStorage.removeItem('ic-slot')}catch(e){}
 for(const b of document.querySelectorAll('.slot'))b.setAttribute('aria-pressed',String(b.dataset.s===slot));
 // the hero button always goes to the open times
-for(const a of document.querySelectorAll('.gapply:not(#hgroup)')){a.textContent='Apply as a group';if(slot){const s=document.createElement('small');s.textContent=` for ${slot}`;a.append(s);a.href=APPLY_URL;a.target='_blank';a.rel='noopener'}else{a.href='#group';a.removeAttribute('target')}}
+for(const a of document.querySelectorAll('.gapply:not(#hgroup)')){a.textContent='Apply as a group';if(slot){const s=document.createElement('small');s.textContent=` for ${slot}`;a.append(s);a.href='#apply';a.removeAttribute('target')}else{a.href='#group';a.removeAttribute('target')}}
 const pk=$('#picked');pk.textContent=slot?'Your slot: ':'Pick a time that works for your group.';
 if(slot){const b=document.createElement('b');b.textContent=slot;pk.append(b)}
 };
+// With JavaScript, every Apply link goes to the email step (join.js); without it, they open the Google Form.
+for(const a of document.querySelectorAll('[data-apply]')){
+if(a.dataset.apply==='solo'){a.href='#apply';a.removeAttribute('target');a.removeAttribute('rel')}
+a.addEventListener('click',e=>{
+if(a.dataset.apply==='group'&&!slot)return; // no time picked yet: stay at the open times
+e.preventDefault();
+// "Apply solo" fills in solo; a group button, or any Apply button once a time is picked, fills in group and that time; they can change it
+window.ICJoin&&ICJoin.go(a.hasAttribute('data-solo')?{path:'solo'}:slot?{path:'group',time:slot}:{});
+});
+}
 $('#sheet').addEventListener('click',e=>{const b=e.target.closest('.slot');if(b)setSlot(b.dataset.s===slot?null:b.dataset.s)});
 setSlot(slot);
 $('#gbtn').addEventListener('click',()=>{if(!slot)$('#picked').textContent='Pick a time first, then apply.'});

@@ -203,7 +203,8 @@ app.addEventListener('submit',async e=>{
 
 /* Apply buttons call this: go to the email box, or to the application once it's open. */
 window.ICJoin={go(pre){
-  if(pre&&pre.path)pending=pre;
+  // the home page always says what it knows: {} means nothing to preselect, so an old saved time is dropped
+  if(pre)pending=pre.path?pre:null;
   if(!app.hidden&&app.isConnected){preselect(pre);$('app-h').focus({preventScroll:true});app.scrollIntoView({block:'start'});return}
   const t=$('thanks');
   if(t){t.focus({preventScroll:true});t.scrollIntoView({block:'start'});return}
