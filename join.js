@@ -28,7 +28,7 @@ const GOOGLE_FIELDS={
   members:'entry.2027080259', // Who's in your group?  (groups only)
   times:'entry.897899966'     // Which times work?  (solo: the groups they could make; group: their one time)
 };
-// The email always goes as emailAddress: the form uses Google's own "collect emails" box, which has no entry number.
+// The email goes to the form's own "Email" question (entry.45342379); Google's built-in email box can't take answers from outside.
 // Not used: entry.761191817 "What times ya free?" takes one answer from an old list of times.
 // Brevo fields APPLY_AS and APPLY_TIME are no longer sent. To send them again, add them in brevoBody().
 
@@ -185,7 +185,7 @@ app.addEventListener('submit',async e=>{
   if(busy)return;
   appOops.textContent='';
   const a=answers(),body=new URLSearchParams();
-  body.append('emailAddress',email); // Google's own email box
+  body.append('entry.45342379',email); // the form's "Email" question
   for(const [k,id] of Object.entries(GOOGLE_FIELDS))if(id&&a[k])body.append(id,a[k]);
   if(!GOOGLE_FORM_ACTION){done(draftGoogle?'draft':'notyet');return}
   const btn=app.querySelector('[type=submit]');
