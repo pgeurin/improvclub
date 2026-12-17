@@ -75,7 +75,7 @@ root.insertAdjacentHTML('beforeend',`
 <fieldset class="q"><legend>Do you live in Seattle?</legend><div class="yn"><label><input type="radio" name="seattle" value="Yes"> Yes</label><label><input type="radio" name="seattle" value="No"> No</label></div></fieldset>
 <div class="field"><label for="f-video">Got a video of you playing? Paste the link.</label><input id="f-video" name="video" inputmode="url" autocomplete="url" placeholder="YouTube, Instagram, Drive..."></div>
 <div class="field"><label for="f-which">Which one is you in the video?</label><input id="f-which" name="which"></div>
-<div class="field"><label for="f-classes">What classes have you taken, if any?</label><textarea id="f-classes" name="classes" placeholder="And who were the teachers?"></textarea></div>
+<div class="field"><label for="f-classes">What classes have you taken, or shows have you played in?</label><textarea id="f-classes" name="classes" placeholder="And who were the teachers?"></textarea></div>
 <div class="field"><label for="f-played">Have you played with anyone we'd know?</label><textarea id="f-played" name="played"></textarea></div>
 </div>
 <button class="btn lg" type="submit">Send application</button>
