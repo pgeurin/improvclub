@@ -51,6 +51,7 @@ if(root.dataset.h)root.querySelector('h2').textContent=root.dataset.h; // withou
 root.insertAdjacentHTML('beforeend',`
 <p class="lead" id="join-lead">${esc(root.dataset.lead||'')}</p>
 <form class="signup paper" id="signup" aria-label="Your email" novalidate>
+<div class="fhead"><div class="ftitle"><p class="ft" aria-hidden="true">Application</p><p class="fno">Form IC-27 &middot; Improv Club</p></div><span class="stamp" aria-hidden="true">Confidential</span></div>
 <label for="s-email">Your email</label>
 <input id="s-email" name="EMAIL" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="s-small">
 <button class="btn lg" type="submit">Start the application</button>
@@ -58,8 +59,8 @@ root.insertAdjacentHTML('beforeend',`
 <p class="fine" id="s-small">You'll get the application, plus the occasional email about Improv Club. Unsubscribe any time.</p>
 </form>
 <form class="appform paper" id="app" aria-labelledby="app-h" hidden>
+<div class="fhead"><div class="ftitle"><h2 id="app-h" tabindex="-1">Application</h2><p class="fno">Form IC-27 &middot; Improv Club</p></div><span class="stamp" aria-hidden="true">Confidential</span></div>
 <p class="saved" id="saved" role="status"></p>
-<h2 id="app-h" tabindex="-1">The application</h2>
 <p class="who" id="who-line">Your email: <b id="who"></b> <span aria-hidden="true">&middot;</span> <button type="button" class="linkbtn" id="notme" aria-label="Change your email">Change</button></p>
 <div class="fields">
 <fieldset class="q"><legend>Applying solo or as a group?</legend>
