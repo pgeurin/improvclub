@@ -86,6 +86,8 @@ const $=id=>document.getElementById(id);
 const signup=$('signup'),emailIn=$('s-email'),oops=$('oops'),app=$('app'),appOops=$('app-oops');
 const heads=[...root.querySelectorAll(':scope > h2')];
 let email='',pending=null,busy=false;
+// a time picked on the home page (saved there as ic-slot) carries over: group, with that time ticked
+try{const t=localStorage.getItem('ic-slot');if(t&&GROUP_TIMES.includes(t))pending={path:'group',time:t}}catch(e){}
 const draftNote=(where,on)=>{if(on){const n=document.createElement('p');n.className='draft';n.textContent='Draft: nothing was sent';where.append(n)}};
 
 const pathNow=()=>(app.querySelector('input[name=path]:checked')||{}).value||'';
