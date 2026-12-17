@@ -66,7 +66,7 @@ root.insertAdjacentHTML('beforeend',`
 <fieldset class="q"><legend>Applying solo or as a group?</legend>
 <div class="path"><label><input type="radio" name="path" value="solo" required><span>Solo</span></label><label><input type="radio" name="path" value="group"><span>As a group</span></label></div>
 <p class="hint">A group is two or more of you, starting a new group at an open time.</p></fieldset>
-<fieldset class="q group-only" hidden><legend>Which open time do you want?</legend><div class="checks">${opts('gtime','radio',GROUP_TIMES)}</div></fieldset>
+<fieldset class="q group-only" hidden><legend>Which open times work for your group?</legend><p class="hint">Pick as many as you like.</p><div class="checks">${opts('gtime','checkbox',GROUP_TIMES)}</div></fieldset>
 <div class="field group-only" hidden><label for="f-members">Who's in your group?</label><textarea id="f-members" name="members" placeholder="Names, and a phone or email for each person"></textarea></div>
 <fieldset class="q solo-only" hidden><legend>Which groups could you make?</legend><div class="checks">${opts('sgroups','checkbox',SOLO_GROUPS)}</div></fieldset>
 <div class="row2">
@@ -92,21 +92,24 @@ try{const t=localStorage.getItem('ic-slot');if(t&&GROUP_TIMES.includes(t))pendin
 const draftNote=(where,on)=>{if(on){const n=document.createElement('p');n.className='draft';n.textContent='Draft: nothing was sent';where.append(n)}};
 
 const pathNow=()=>(app.querySelector('input[name=path]:checked')||{}).value||'';
+// groups must tick at least one time: every box is required until one is ticked
+const syncTimes=()=>{const p=(app.querySelector('input[name=path]:checked')||{}).value,b=[...app.querySelectorAll('input[name=gtime]')],any=b.some(i=>i.checked);for(const i of b)i.required=p==='group'&&!any};
 const paintPath=()=>{
   const p=pathNow();
   for(const el of app.querySelectorAll('.group-only'))el.hidden=p!=='group';
   for(const el of app.querySelectorAll('.solo-only'))el.hidden=p!=='solo';
   // a hidden choice is cleared, so it is never sent by mistake
   for(const i of app.querySelectorAll(p==='group'?'input[name=sgroups]':'input[name=gtime]'))i.checked=false;
-  for(const i of app.querySelectorAll('input[name=gtime]'))i.required=p==='group';
+  syncTimes();
   $('f-members').required=p==='group';
 };
-app.addEventListener('change',e=>{if(e.target.name==='path')paintPath()});
+app.addEventListener('change',e=>{if(e.target.name==='path')paintPath();if(e.target.name==='gtime')syncTimes()});
 const preselect=pre=>{
   if(!pre||!pre.path)return;
   const r=app.querySelector(`input[name=path][value="${pre.path}"]`);if(r)r.checked=true;
   paintPath();
   if(pre.time)for(const i of app.querySelectorAll('input[name=gtime]'))i.checked=i.value===pre.time;
+  syncTimes();
 };
 
 /* ---- step 1: email, saved to Brevo when they press the button ---- */
@@ -169,7 +172,7 @@ const answers=()=>{
   const d=new FormData(app),p=pathNow(),v=k=>(d.get(k)||'').trim();
   return {name:v('name'),phone:v('phone'),seattle:v('seattle'),video:v('video'),which:v('which'),classes:v('classes'),played:v('played'),
     path:p==='group'?'Group':'Solo',members:p==='group'?v('members'):'',
-    times:p==='group'?v('gtime'):d.getAll('sgroups').join(', ')};
+    times:p==='group'?d.getAll('gtime').join(', '):d.getAll('sgroups').join(', ')};
 };
 const done=kind=>{
   const card=document.createElement('div');
