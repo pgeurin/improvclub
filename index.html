@@ -520,17 +520,8 @@ footer p{font-size:16px}footer small{font-size:14px}
 <div class="head pitch"><h2>Start your own group</h2><p>You're an indie team. Or you're two friends who want to be one. Start your own chapter of Improv Club: your people, your weekly time, with the feedback and curriculum of a class. Bring at least one other person and pick a time.</p></div>
 <div class="sheet paper" id="sheet" role="group" aria-label="Open time slots"></div>
 <div class="pick">
-<div aria-live="polite"><p class="picked" id="picked">Pick a time that works for your group.</p><p class="tell" hidden></p></div>
+<div aria-live="polite"><p class="picked" id="picked">Pick a time that works for your group.</p></div>
 <div><a class="btn gapply" id="gbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Apply as a group</a></div>
-</div>
-</div></section>
-
-<section class="band dk" id="cult" aria-labelledby="cult-h"><div class="in">
-<div class="head"><h2 id="cult-h">Is it a cult?</h2></div>
-<div class="members" style="margin-top:0">
-<figure class="paper member"><blockquote>&ldquo;I started telling my husband about it and two sentences in he's like oh you're in a cult&rdquo;</blockquote><figcaption>Angela</figcaption></figure>
-<figure class="paper member"><blockquote>&ldquo;Is this a cult? I think you have to tell us if it is (it's not necessarily a deal breaker)&rdquo;</blockquote></figure>
-<figure class="paper member"><blockquote>&ldquo;If it's not a cult, I'm not into it.&rdquo;</blockquote></figure>
 </div>
 </div></section>
 
@@ -543,15 +534,24 @@ footer p{font-size:16px}footer small{font-size:14px}
 <div class="cta" id="cta2"><div><p>Step one takes a few minutes.</p></div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Start your application</a></div>
 </div></section>
 
+<section class="band" id="cult" aria-labelledby="cult-h"><div class="in">
+<div class="head"><h2 id="cult-h">Is it a cult?</h2></div>
+<div class="members" style="margin-top:0">
+<figure class="paper member"><blockquote>&ldquo;I started telling my husband about it and two sentences in he's like oh you're in a cult&rdquo;</blockquote><figcaption>Angela</figcaption></figure>
+<figure class="paper member"><blockquote>&ldquo;Is this a cult? I think you have to tell us if it is (it's not necessarily a deal breaker)&rdquo;</blockquote></figure>
+<figure class="paper member"><blockquote>&ldquo;If it's not a cult, I'm not into it.&rdquo;</blockquote></figure>
+</div>
+</div></section>
+
+<div class="tw"><div class="tape"></div></div>
+
 <section class="band" id="apply" aria-label="Apply"><div class="in">
 <img class="mask" src="img/mask.png" alt="" width="185" height="256" loading="lazy">
 <div class="two c" id="form"><a class="btn lg" href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Open the application</a><a class="btn lg alt2 gapply" href="#group">Apply as a group</a></div>
-<p class="gnote">It opens as a Google Form. Solo, or as a group of two or more.</p>
-<p class="gnote tell" hidden></p>
 </div></section>
 
 <aside class="dues" aria-labelledby="dues-h"><h2 id="dues-h">Dues</h2><p>Monthly dues, less than most improv classes. Details after you try it out.</p></aside>
-<footer><div class="fwrap"><img class="stamp fstamp" src="img/mask-stamp.png" alt="" width="320" height="442" loading="lazy"><div><a class="brand" href="#top">Improv Club</a><p>Rooms better filled with laughter.</p><small>&copy; King of Fun LLC</small></div></div></footer>
+<footer><div class="fwrap"><img class="stamp fstamp" src="img/mask-stamp.png" alt="" width="320" height="442" loading="lazy"><div><a class="brand" href="#top">Improv Club</a><small style="display:block">&copy; King of Fun LLC</small></div></div></footer>
 
 <div class="mbar off" id="mbar"><span>Vetted players.</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog" target="_blank" rel="noopener">Apply</a></div>
 
@@ -574,9 +574,8 @@ const setSlot=v=>{
 slot=v;
 try{v?localStorage.setItem('ic-slot',v):localStorage.removeItem('ic-slot')}catch(e){}
 for(const b of document.querySelectorAll('.slot'))b.setAttribute('aria-pressed',String(b.dataset.s===slot));
-// the form can't receive the slot, so the page shows it and says where to write it; the hero button always goes to the open times
+// the hero button always goes to the open times
 for(const a of document.querySelectorAll('.gapply:not(#hgroup)')){a.textContent='Apply as a group';if(slot){const s=document.createElement('small');s.textContent=` for ${slot}`;a.append(s);a.href=APPLY_URL;a.target='_blank';a.rel='noopener'}else{a.href='#group';a.removeAttribute('target')}}
-for(const t of document.querySelectorAll('.tell')){t.hidden=!slot;t.textContent=slot?`Tell us your time: write \u201c${slot}\u201d in the form, under \u201cHow will I know which one you are?\u201d`:''}
 const pk=$('#picked');pk.textContent=slot?'Your slot: ':'Pick a time that works for your group.';
 if(slot){const b=document.createElement('b');b.textContent=slot;pk.append(b)}
 };
