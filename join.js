@@ -74,10 +74,10 @@ root.insertAdjacentHTML('beforeend',`
 <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
 </div>
 <fieldset class="q"><legend>Do you live in Seattle?</legend><div class="yn"><label><input type="radio" name="seattle" value="Yes"> Yes</label><label><input type="radio" name="seattle" value="No"> No</label></div></fieldset>
-<div class="field"><label for="f-video">Got a video of you playing? Paste the link.</label><input id="f-video" name="video" inputmode="url" autocomplete="url" placeholder="YouTube, Instagram, Drive..."></div>
-<div class="field"><label for="f-which">Which one is you in the video?</label><input id="f-which" name="which"></div>
-<div class="field"><label for="f-classes">What classes have you taken, or shows have you played in?</label><textarea id="f-classes" name="classes" placeholder="And who were the teachers?"></textarea></div>
-<div class="field"><label for="f-played">Have you played with anyone we'd know?</label><textarea id="f-played" name="played"></textarea></div>
+<div class="field no-group"><label for="f-video">Got a video of you playing? Paste the link.</label><input id="f-video" name="video" inputmode="url" autocomplete="url" placeholder="YouTube, Instagram, Drive..."></div>
+<div class="field no-group"><label for="f-which">Which one is you in the video?</label><input id="f-which" name="which"></div>
+<div class="field no-group"><label for="f-classes">What classes have you taken, or shows have you played in?</label><textarea id="f-classes" name="classes" placeholder="And who were the teachers?"></textarea></div>
+<div class="field no-group"><label for="f-played">Have you played with anyone we'd know?</label><textarea id="f-played" name="played"></textarea></div>
 </div>
 <button class="btn lg" type="submit">Send application</button>
 <div class="oops" id="app-oops" role="alert"></div>
@@ -98,6 +98,7 @@ const paintPath=()=>{
   const p=pathNow();
   for(const el of app.querySelectorAll('.group-only'))el.hidden=p!=='group';
   for(const el of app.querySelectorAll('.solo-only'))el.hidden=p!=='solo';
+  for(const el of app.querySelectorAll('.no-group'))el.hidden=p==='group';
   // a hidden choice is cleared, so it is never sent by mistake
   for(const i of app.querySelectorAll(p==='group'?'input[name=sgroups]':'input[name=gtime]'))i.checked=false;
   syncTimes();
@@ -170,7 +171,7 @@ $('notme').addEventListener('click',()=>{
 /* ---- step 2: the answers go to the Google Form ---- */
 const answers=()=>{
   const d=new FormData(app),p=pathNow(),v=k=>(d.get(k)||'').trim();
-  return {name:v('name'),phone:v('phone'),seattle:v('seattle'),video:v('video'),which:v('which'),classes:v('classes'),played:v('played'),
+  return {name:v('name'),phone:v('phone'),seattle:v('seattle'),...(p==='group'?{}:{video:v('video'),which:v('which'),classes:v('classes'),played:v('played')}),
     path:p==='group'?'Group':'Solo',members:p==='group'?v('members'):'',
     times:p==='group'?d.getAll('gtime').join(', '):d.getAll('sgroups').join(', ')};
 };
