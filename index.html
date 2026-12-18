@@ -625,8 +625,8 @@ const doKnock=()=>{
 hero.classList.remove('rap');void hero.offsetWidth;hero.classList.add('rap');
 clearTimeout(t1);clearTimeout(t2);
 eyes.classList.add('squint');
-t1=setTimeout(()=>{hero.classList.add('open');say.classList.add('on');knock.textContent='Knock again'},rm()?0:450);
-t2=setTimeout(()=>{eyes.classList.remove('squint');say.classList.add('q2')},rm()?0:1400);
+t1=setTimeout(()=>{hero.classList.add('open');say.classList.add('on');knock.style.visibility='hidden'},rm()?0:450);
+t2=setTimeout(()=>{eyes.classList.remove('squint');say.classList.add('q2');if(document.activeElement===knock||document.activeElement===document.body)say.querySelector('a').focus({preventScroll:true})},rm()?0:1400);
 };
 knock.addEventListener('click',doKnock);
 document.addEventListener('pointermove',e=>{if(!hero.classList.contains('open'))return;const r=$('#slot').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;const dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1;gaze(2.6*dx/Math.max(d,140),1.2*dy/Math.max(d,140))});
