@@ -34,8 +34,8 @@ const GOOGLE_FIELDS={
 
 const GOOGLE_FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSf6wtaZQLUMuTEIEyjtSjKmJPosXDEECamPwLnIiZ4Pvvy7Zw/viewform?usp=dialog';
 // keep these the same as the open times and the groups on the home page
-const GROUP_TIMES=['Wednesday 7–9pm','Thursday 7–9pm','Friday 7–9pm','Saturday 11am–1pm','Saturday 1–3pm','Saturday 3–5pm','Sunday 11am–1pm','Sunday 1–3pm','Sunday 3–5pm'];
-const SOLO_GROUPS=['Mondays 7–9pm, Queen Anne','Tuesdays 7–9pm, Queen Anne','Sundays on Zoom'];
+const GROUP_TIMES=['Thursday 7–9pm','Friday 7–9pm','Saturday 11am–1pm','Saturday 1–3pm','Saturday 3–5pm','Sunday 11am–1pm','Sunday 3–5pm'];
+const SOLO_GROUPS=['Mondays 7–9pm, Queen Anne','Tuesdays 7–9pm, Queen Anne','Wednesdays 7–9pm, musical (from Jan 20)','Sundays 1–3pm, on Zoom (from Jan 3)'];
 
 const root=document.getElementById('join');
 if(!root)return;
