@@ -110,6 +110,7 @@ const preselect=pre=>{
   const r=app.querySelector(`input[name=path][value="${pre.path}"]`);if(r)r.checked=true;
   paintPath();
   if(pre.time)for(const i of app.querySelectorAll('input[name=gtime]'))i.checked=i.value===pre.time;
+  if(pre.groups)for(const i of app.querySelectorAll('input[name=sgroups]'))i.checked=pre.groups.includes(i.value);
   syncTimes();
 };
 
